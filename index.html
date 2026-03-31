@@ -4,7 +4,7 @@
   DEMO STANDALONE — Toàn bộ dữ liệu nằm trong file này.
   Chạy: mở file bằng trình duyệt (hoặc serve qua http). Không cần file CSV hay nguồn khác.
   Share: gửi duy nhất file dashboard.html cho team khác để demo.
-  Dữ liệu nhúng: 626 điểm location_scores (cập nhật 2026-03-25), danh sách ToroV, pilot revenue, site survey 1+2 (18 stores), top products.
+  Dữ liệu nhúng: 626 điểm location_scores (cập nhật 2026-03-31), danh sách ToroV, pilot revenue, site survey 1+2 (18 stores), top products.
 -->
 <head>
   <meta charset="UTF-8">
@@ -533,7 +533,15 @@
                 <td><input type="number" id="fWS2Min" placeholder="Min" min="1" max="5" step="0.1"></td>
                 <td><input type="number" id="fWS_totalMin" placeholder="Min" min="1" max="5" step="0.1"></td>
                 <td><select id="fToro"><option value="">ToroV (All)</option><option value="co">Có máy</option><option value="khong">Chưa có</option></select></td>
-                <td><select id="fNguồn"><option value="">Tất cả</option><option value="Desk">Desk</option><option value="Final">Final (Survey)</option><option value="Final+ToroV">Final (Survey+ToroV)</option></select></td>
+                <td>
+                  <select id="fNguồn">
+                    <option value="">Tất cả</option>
+                    <option value="desk">Desk</option>
+                    <option value="desk+survey">Desk + Survey</option>
+                    <option value="desk+survey+toroV">Desk + Survey + ToroV</option>
+                    <option value="desk+toroV">Desk + ToroV</option>
+                  </select>
+                </td>
                 <td><select id="fGoiY"><option value="">Tất cả</option><option value="Triển khai">Triển khai</option><option value="Pilot">Pilot</option><option value="Hold">Hold</option><option value="Loại">Loại</option></select></td>
               </tr>
             </thead>
@@ -667,179 +675,8 @@
     // Dùng cho demo và share cho team: chỉ cần 1 file HTML, mở bằng trình duyệt là chạy.
 
     // 18 cửa hàng có điểm Final (Desk + Site Survey 1+2, merged <2 tháng)
-    const SURVEY_STORES = ["1513", "1545", "1597", "1630", "1681", "2023", "2107", "2968", "2AR9", "2BI7", "3084", "3379", "3537", "3934", "4366", "5007", "5479", "5973"];
-    const SURVEY_DATA = {
-  "3379": {
-    "dates": [
-      "3/18/2026",
-      "3/6/2026"
-    ],
-    "persons": [
-      "Quý",
-      "Thư bé"
-    ],
-    "hasKill": false
-  },
-  "2107": {
-    "dates": [
-      "3/17/2026",
-      "3/6/2026"
-    ],
-    "persons": [
-      "Quý",
-      "Thư bé"
-    ],
-    "hasKill": false
-  },
-  "2968": {
-    "dates": [
-      "3/6/2026"
-    ],
-    "persons": [
-      "Thư bé"
-    ],
-    "hasKill": false
-  },
-  "2AR9": {
-    "dates": [
-      "3/17/2026",
-      "3/6/2026"
-    ],
-    "persons": [
-      "Quý",
-      "Thư bé"
-    ],
-    "hasKill": false
-  },
-  "1630": {
-    "dates": [
-      "3/17/2026"
-    ],
-    "persons": [
-      "Quý"
-    ],
-    "hasKill": false
-  },
-  "5007": {
-    "dates": [
-      "3/17/2026"
-    ],
-    "persons": [
-      "Quý"
-    ],
-    "hasKill": false
-  },
-  "2023": {
-    "dates": [
-      "3/17/2026"
-    ],
-    "persons": [
-      "Quý"
-    ],
-    "hasKill": false
-  },
-  "5479": {
-    "dates": [
-      "3/17/2026"
-    ],
-    "persons": [
-      "Quý"
-    ],
-    "hasKill": true
-  },
-  "5973": {
-    "dates": [
-      "3/17/2026"
-    ],
-    "persons": [
-      "Quý"
-    ],
-    "hasKill": true
-  },
-  "3537": {
-    "dates": [
-      "3/17/2026"
-    ],
-    "persons": [
-      "Quý"
-    ],
-    "hasKill": false
-  },
-  "1597": {
-    "dates": [
-      "3/18/2026"
-    ],
-    "persons": [
-      "Quý"
-    ],
-    "hasKill": false
-  },
-  "3084": {
-    "dates": [
-      "3/18/2026"
-    ],
-    "persons": [
-      "Quý"
-    ],
-    "hasKill": false
-  },
-  "1681": {
-    "dates": [
-      "3/18/2026"
-    ],
-    "persons": [
-      "Quý"
-    ],
-    "hasKill": false
-  },
-  "1545": {
-    "dates": [
-      "3/18/2026"
-    ],
-    "persons": [
-      "Quý"
-    ],
-    "hasKill": false
-  },
-  "2BI7": {
-    "dates": [
-      "3/21/2026",
-      "3/24/2026"
-    ],
-    "persons": [
-      "Thiên",
-      "Tạ Hương Linh"
-    ],
-    "hasKill": false
-  },
-  "4366": {
-    "dates": [
-      "3/24/2026"
-    ],
-    "persons": [
-      "Tạ Hương Linh"
-    ],
-    "hasKill": false
-  },
-  "3934": {
-    "dates": [
-      "3/24/2026"
-    ],
-    "persons": [
-      "Tạ Hương Linh"
-    ],
-    "hasKill": false
-  },
-  "1513": {
-    "dates": [
-      "3/24/2026"
-    ],
-    "persons": [
-      "Quý"
-    ],
-    "hasKill": false
-  }
-};
+    const SURVEY_STORES = ["1513", "1545", "1597", "1630", "1681", "2023", "2107", "2226", "2685", "2968", "2ALN", "2AR9", "2BI7", "3084", "3147", "3305", "3379", "3537", "3934", "3970", "4200", "4366", "4608", "4935", "5007", "5479", "5973"];
+    const SURVEY_DATA = {"3379": {"dates": ["3/18/2026", "3/26/2026", "3/6/2026"], "persons": ["Quý", "Thư bé", "Tạ Hương Linh"], "hasKill": false}, "2107": {"dates": ["3/17/2026", "3/6/2026"], "persons": ["Quý", "Thư bé"], "hasKill": false}, "2968": {"dates": ["3/6/2026"], "persons": ["Thư bé"], "hasKill": false}, "2AR9": {"dates": ["3/17/2026", "3/6/2026"], "persons": ["Quý", "Thư bé"], "hasKill": false}, "1630": {"dates": ["3/17/2026"], "persons": ["Quý"], "hasKill": false}, "5007": {"dates": ["3/17/2026"], "persons": ["Quý"], "hasKill": false}, "2023": {"dates": ["3/17/2026", "3/26/2026"], "persons": ["Quý", "Tạ Hương Linh"], "hasKill": false}, "5479": {"dates": ["3/17/2026"], "persons": ["Quý"], "hasKill": true}, "5973": {"dates": ["3/17/2026"], "persons": ["Quý"], "hasKill": true}, "3537": {"dates": ["3/17/2026"], "persons": ["Quý"], "hasKill": false}, "1597": {"dates": ["3/18/2026"], "persons": ["Quý"], "hasKill": false}, "3084": {"dates": ["3/18/2026"], "persons": ["Quý"], "hasKill": false}, "1681": {"dates": ["3/18/2026"], "persons": ["Quý"], "hasKill": false}, "1545": {"dates": ["3/18/2026"], "persons": ["Quý"], "hasKill": false}, "2BI7": {"dates": ["3/21/2026", "3/24/2026"], "persons": ["Thiên", "Tạ Hương Linh"], "hasKill": false}, "4366": {"dates": ["3/24/2026"], "persons": ["Tạ Hương Linh"], "hasKill": false}, "3934": {"dates": ["3/24/2026"], "persons": ["Tạ Hương Linh"], "hasKill": false}, "1513": {"dates": ["3/24/2026"], "persons": ["Quý"], "hasKill": false}, "3305": {"dates": ["3/26/2026"], "persons": ["Tạ Hương Linh"], "hasKill": false}, "4200": {"dates": ["3/27/2026"], "persons": ["Thư bé + Quý"], "hasKill": false}, "2226": {"dates": ["3/27/2026"], "persons": ["Thư bé + Quý"], "hasKill": false}, "3970": {"dates": ["3/27/2026"], "persons": ["Thư bé + Quý"], "hasKill": false}, "2685": {"dates": ["3/27/2026"], "persons": ["Thư bé + Quý"], "hasKill": false}, "2ALN": {"dates": ["3/27/2026"], "persons": ["Thư bé + Quý"], "hasKill": false}, "4608": {"dates": ["3/27/2026"], "persons": ["Thư bé + Quý"], "hasKill": false}, "3147": {"dates": ["3/27/2026"], "persons": ["Thư bé + Quý"], "hasKill": false}, "4935": {"dates": ["3/27/2026"], "persons": ["Thư bé + Quý"], "hasKill": false}};
     const CLUSTER_NAMES = {
       'TTTM': 'Trung tâm thương mại', 'Chung Cư': 'Chung cư', 'Dân Cư': 'Dân cư',
       'Văn Phòng': 'Văn phòng', 'Khu CN': 'Khu công nghiệp', 'Trường Học': 'Trường học',
@@ -976,19 +813,21 @@
 1545,Đồng Khởi,Quận 1,TTTM,4,5,5,5,4,5,5,5,4.70,1,5,5,5,5,5,5,4,5,5,4.22,4.51,4.51,Có,Loại,desk+survey
 5479,290 An Dương Vương,Quận 5,Bệnh Viện,5,4,4,4,3,5,3,3,4.05,5,5,4,3,5,4,4,5,4,4,4.40,4.19,4.19,Có,Loại,desk+survey
 3934,39A - 41 Đường Số 3,Bình Thạnh,Dân Cư,3.67,4,3,4,3,5,3,3,3.63,5,4,3,5,5,4,4,3,2,5,4.15,3.84,4.19,Không,Triển khai,desk+survey+toroV
+2023,331C Trần Hưng Đạo,Quận 1,Văn Phòng,5,3.67,4,5,3,5,4,4,4.30,4,3,4,5,5,4,4,3,4,4,3.98,4.17,4.17,Không,Triển khai,desk+survey
 2107,476 Phan Xích Long,Phú Nhuận,Văn Phòng,4.08,2.33,5,4,3,3,4,4.50,3.75,5,4.50,4,5,5,4,5,4,5,4,4.59,4.09,4.15,Không,Triển khai,desk+survey+toroV
+3970,169 Nguyễn Phúc Nguyên,Quận 3,Bệnh Viện,4.67,4.67,3,5,3,5,3,4,4.15,5,4,4,5,4,3,4,3,2,5,4.07,4.12,4.12,Không,Triển khai,desk+survey
 2968,Vinhomes Central Park,Bình Thạnh,Chung Cư,4.67,3.33,3,5,3,5,4,3.50,4,4,3.50,4,5,5,4,4,4,5,5,4.22,4.09,4.09,Không,Triển khai,desk+survey
+3305,Vinhomes Central Park,Bình Thạnh,Trường Học,4.67,4,3,5,3,5,4,4,4.13,4,3,4,5,5,4,4,4,2,5,3.99,4.08,4.08,Không,Triển khai,desk+survey
 1630,Landmark 81,Bình Thạnh,TTTM,3.50,5,5,5,4,4,5,4,4.43,1,1,5,4,5,5,5,4,5,5,3.48,4.05,4.05,Có,Loại,desk+survey
-3379,Vinhomes Central Park,Bình Thạnh,Chung Cư,4.67,4,3,5,3,5,4,4.50,4.17,2,2.50,4,5,4,4,4,4,4,5,3.55,3.92,3.92,Có,Loại,desk+survey
 1681,Hưng Gia,Quận 7,Trường Học,5,3,4,3,3,2,4,2,3.46,5,5,4,5,5,4,4,3,5,5,4.58,3.91,3.91,Không,Triển khai,desk+survey
 2BI7,G7  CC Horizon,Quận 1,Chung Cư,4.17,4.33,3,5,3,4,3,3.50,3.87,3,5,4,5,4,4,4,3,2,5,3.97,3.91,3.91,Không,Triển khai,desk+survey
+3379,Vinhomes Central Park,Bình Thạnh,Chung Cư,4.50,4,3,5,3,5,4,4.25,4.12,3,1.75,4,5,4,4,4,4,3,5,3.56,3.89,3.89,Có,Loại,desk+survey
 1702,Novia Thủ Đức,Bình Thạnh,Trường Học,3,4,3,4,3,5,4,3,3.58,5,5,4,3,4,4,4,4,5,4,4.29,3.86,3.86,Không,Triển khai,desk
 1685,Diamond,Quận 2,Chung Cư,3,4,3,4,3,5,4,3,3.58,5,5,4,3,4,4,4,4,5,4,4.29,3.86,3.86,Không,Triển khai,desk
-3305,Vinhomes Central Park,Bình Thạnh,Trường Học,3,4,3,4,3,5,4,3,3.58,5,5,4,3,4,4,4,4,5,4,4.29,3.86,3.86,Không,Triển khai,desk
 4383,CC Jamona 1 - N1,Quận 7,TTTM,3,4,3,4,3,5,4,3,3.58,5,5,4,3,4,4,4,4,5,4,4.29,3.86,3.86,Không,Triển khai,desk
 4330,SCB-01-21 Sunrise City,Quận 7,TTTM,3,4,3,4,3,5,4,3,3.58,5,5,4,3,4,4,4,4,5,4,4.29,3.86,3.86,Không,Triển khai,desk
 3016,The Era Town,Quận 7,TTTM,3,4,3,4,3,5,4,3,3.58,5,5,4,3,4,4,4,4,5,4,4.29,3.86,3.86,Không,Triển khai,desk
-2023,331C Trần Hưng Đạo,Quận 1,Văn Phòng,5,3,4,3,3,2,4,4,3.60,5,3,4,5,5,4,4,3,5,3,4.16,3.82,3.82,Không,Triển khai,desk+survey
+4200,37 Hồ Hảo Hớn,Quận 1,Văn Phòng,4.33,4,3,5,3,5,3,2.50,3.88,4,3,3,5,5,3,4,3,2,5,3.71,3.81,3.81,Không,Triển khai,desk+survey
 5591,VE-S06  KDC New City,Quận 2,Chung Cư,3,4,3,4,3,4,4,3,3.48,5,5,4,3,4,4,4,4,5,3,4.24,3.78,3.78,Không,Triển khai,desk
 6295,CC Sunwah Pearl,Bình Thạnh,Chung Cư,3,4,3,4,3,4,4,3,3.48,5,5,4,3,4,4,4,4,5,3,4.24,3.78,3.78,Không,Triển khai,desk
 4915,001 SAV4  CC Avenue,Quận 9,Trường Học,3,4,3,4,3,4,4,3,3.48,5,5,4,3,4,4,4,4,5,3,4.24,3.78,3.78,Không,Triển khai,desk
@@ -1043,7 +882,9 @@
 4205,A-0.04 Ehome 3 Tây Sài,Quận 7,Chung Cư,3,3,3,4,3,4,4,3,3.33,5,5,4,3,4,4,4,3,5,3,4.18,3.67,3.67,Không,Triển khai,desk
 2AY1,MP9-001.02  Panorama M,Quận 7,Chung Cư,3,3,3,4,3,4,4,3,3.33,5,5,4,3,4,4,4,3,5,3,4.18,3.67,3.67,Không,Triển khai,desk
 2BKM,TM-VP4-04 Lavida Resid,Quận 7,Chung Cư,3,3,3,4,3,4,4,3,3.33,5,5,4,3,4,4,4,3,5,3,4.18,3.67,3.67,Không,Triển khai,desk
+2685,148EF Lý Chính Thắng,Quận 3,Bệnh Viện,4.33,3.33,3,4,3,5,3,3.50,3.70,5,3,3,5,2,3,4,3,2,5,3.59,3.66,3.66,Không,Triển khai,desk+survey
 6846,275 An Dương Vương,Quận 5,Bệnh Viện,3,4,3,3,3,4,4,3,3.33,4,5,4,4,4,4,4,4,4,4,4.16,3.66,3.66,Không,Triển khai,desk
+4608,79A Huỳnh Tịnh Của,Tân Bình,Dân Cư,4.67,3,3,4,3,2,3,4.50,3.49,5,4,3,5,2,4,4,3,2,5,3.85,3.63,3.63,Không,Triển khai,desk+survey
 4940,CC An Cư,Quận 2,Chung Cư,3,3,3,4,3,4,4,3,3.33,5,5,4,3,4,4,4,3,5,3,4.18,3.67,3.62,Không,Triển khai,desk+toroV
 3084,99 Nguyễn Thị Thập,Quận 7,Văn Phòng,4.50,4,4,4,3,4,4,3,3.93,1,1,4,5,2,4,5,4,5,3,2.96,3.54,3.54,Có,Loại,desk+survey
 4785,01.04 Chung cư Pegasuit,Quận 8,Chung Cư,3,3,3,3,3,4,3,3,3.10,5,5,4,3,4,4,4,3,5,3,4.18,3.53,3.53,Không,Triển khai,desk
@@ -1148,15 +989,17 @@
 6781,A0.02 CC Hưng Phát,Quận 8,Chung Cư,3,3,3,3,3,3,3,3,3,5,5,4,3,4,4,4,3,5,3,4.18,3.47,3.47,Không,Triển khai,desk
 6186,C00.02 CC Carina,Quận 8,Chung Cư,3,3,3,3,3,3,3,3,3,5,5,4,3,4,4,4,3,5,3,4.18,3.47,3.47,Không,Triển khai,desk
 6618,666/72 Đường 3 Tháng 2,Quận 10,TTTM,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,4,4,3,4,3,3.57,3.01,3.46,Không,Triển khai,desk+toroV
+4935,339DE Nguyễn Cảnh Chân,Quận 1,Văn Phòng,4.33,3,3,4,3,2,3,3.50,3.35,4,4,3,5,2,3,4,3,2,5,3.57,3.44,3.44,Không,Triển khai,desk+survey
+3147,145 Vĩnh Viễn,Quận 10,Bệnh Viện,4.67,3.67,3,4,3,5,3,3.50,3.82,1,2,3,5,2,3,4,3,2,5,2.71,3.38,3.38,Có,Loại,desk+survey
 3894,876 Huỳnh Tấn Phát,Quận 7,Văn Phòng,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,3.29,Không,Triển khai,desk+toroV
 5712,0.04 CC Conic Riversid,Bình Chánh,Chung Cư,3,3,3,3,2,3,3,2,2.83,4,5,4,3,4,4,4,3,4,3,3.95,3.28,3.28,Không,Triển khai,desk
 2ABN,C1.1.05 CC West Gate,Bình Chánh,Chung Cư,3,3,3,3,2,3,3,2,2.83,4,5,4,3,4,4,4,3,4,3,3.95,3.28,3.28,Không,Triển khai,desk
 3537,Golden River A3. SH10,Quận 1,TTTM,2,4,3,4,3,5,5,4,3.53,1,1,5,2,2,4,5,4,5,5,2.88,3.27,3.27,Có,Loại,desk+survey
+2ALN,20 Nguyễn Huy Tự,Quận 1,Bệnh Viện,3.33,2.33,3,3,3,3,3,3.50,3,4,5,3,5,2,3,3,3,2,5,3.65,3.26,3.26,Có,Loại,desk+survey
 5007,7-9 Nguyễn Hiền,Quận 3,Trường Học,4.50,4,3,4,3,4,3,4,3.77,1,1,4,1,2,4,4,3,4,5,2.47,3.25,3.25,Có,Loại,desk+survey
 1528,Bình Trưng,Quận 2,Dân Cư,3,3,3,3,3,2,3,3,2.90,4,4,4,3,4,3,4,3,4,3,3.69,3.22,3.22,Không,Triển khai,desk
 1527,Bàu Cát,Tân Bình,Chung Cư,3,3,3,3,3,2,3,3,2.90,4,4,4,3,4,3,4,3,4,3,3.69,3.22,3.22,Không,Triển khai,desk
 4462,34 Chương Dương,Quận 1,TTTM,3,3,3,3,3,2,3,3,2.90,4,4,4,3,4,3,4,3,4,3,3.69,3.22,3.22,Không,Triển khai,desk
-3970,169 Nguyễn Phúc Nguyên,Quận 3,Bệnh Viện,3,3,3,3,3,2,3,3,2.90,4,4,4,3,4,3,4,3,4,3,3.69,3.22,3.22,Không,Triển khai,desk
 2669,86 Trần Quang Diệu,Quận 3,Bệnh Viện,3,3,3,3,3,2,3,3,2.90,4,4,4,3,4,3,4,3,4,3,3.69,3.22,3.22,Không,Triển khai,desk
 2ABY,56-58 Nguyễn Hữu Cầu,Quận 1,TTTM,3,3,3,3,3,2,3,3,2.90,4,4,4,3,4,3,4,3,4,3,3.69,3.22,3.22,Không,Triển khai,desk
 5414,23 Nguyễn Hữu Cầu,Quận 1,TTTM,3,3,3,3,3,2,3,3,2.90,4,4,4,3,4,3,4,3,4,3,3.69,3.22,3.22,Không,Triển khai,desk
@@ -1166,6 +1009,7 @@
 5029,42 Thăng Long,Tân Bình,Bệnh Viện,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,4,4,3,4,3,3.57,3.01,3.15,Không,Triển khai,desk+toroV
 4165,209/48 Tôn Thất Thuyết,Quận 4,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,4,4,3,4,3,3.57,3.01,3.15,Không,Triển khai,desk+toroV
 4055,958/39 Âu Cơ,Tân Phú,Văn Phòng,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,4,4,3,4,3,3.57,3.01,3.15,Không,Triển khai,desk+toroV
+2226,022 Tản Đà,Quận 5,Trường Học,3,3.33,3,4,3,3,3,2.50,3.17,4,1,3,5,2,3,4,3,2,5,3.09,3.14,3.14,Có,Loại,desk+survey
 6709,34 Tạ Hiện,Quận 1,Văn Phòng,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,3.13,Không,Triển khai,desk+toroV
 3158,24 Đoàn Kết,Thủ Đức,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,3.13,Không,Triển khai,desk+toroV
 3469,109 Đường 39,Thủ Đức,Trường Học,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,3.13,Không,Triển khai,desk+toroV
@@ -1203,7 +1047,6 @@
 3449,Lô G9 Tháp AB,Bình Thạnh,Chung Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 3635,104 Thống Nhất,Tân Phú,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 4045,92 Đất Thánh,Tân Bình,Bệnh Viện,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
-4935,339DE Nguyễn Cảnh Chân,Quận 1,Văn Phòng,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 6256,24-26 Tân Cảng,Bình Thạnh,Trường Học,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 3294,C3/5 Ấp 3,Bình Chánh,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 3667,117 Dương Quảng Hàm,Gò Vấp,TTTM,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
@@ -1217,13 +1060,11 @@ GHE8,GHHC Rural Bình Chánh,Bình Chánh,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,
 2035,323-325 Bùi Hữu Nghĩa,Bình Thạnh,Bệnh Viện,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 3259,Flora - Fuji,Quận 9,Trường Học,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 5043,81 đường số 2,Thủ Đức,Trường Học,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
-2685,148EF Lý Chính Thắng,Quận 3,Bệnh Viện,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 6009,1.22-TMDV Tầng 1 Tháp,Bình Thạnh,TTTM,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 5521,34 Tân Thới Nhất 21,Quận 12,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 GH60,Gian hàng hội chợ (Rur,Bình Chánh,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 6229,249-251 Huỳnh Thị Hai,Quận 12,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 3983,2672A Đường Phạm Thế H,Quận 8,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
-4200,37 Hồ Hảo Hớn,Quận 1,Văn Phòng,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 3356,Số 13 Đường 78,Thủ Đức,Bệnh Viện,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 5269,179A Nghĩa Phát,Tân Bình,Bệnh Viện,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 4202,28 Trần Tử Bình,Tân Phú,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
@@ -1247,7 +1088,6 @@ GH60,Gian hàng hội chợ (Rur,Bình Chánh,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,
 2638,162 Linh Đông,Thủ Đức,Trường Học,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 3321,Lô 13B Khu dân cư Coni,Bình Chánh,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 6065,06 tháp A  trệt  132 B,Bình Thạnh,Chung Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
-3147,145 Vĩnh Viễn,Quận 10,Bệnh Viện,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 6823,33 Đường số 6,Thủ Đức,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 3204,106 Bành Văn Trân,Tân Bình,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 5334,1042 Nguyễn Duy Trinh,Quận 9,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
@@ -1273,7 +1113,6 @@ GH60,Gian hàng hội chợ (Rur,Bình Chánh,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,
 6203,BPC-01.03-01.04 Botani,Quận 9,Trường Học,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 4463,48 đường số 26  KP5,Thủ Đức,Trường Học,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 6220,36 -38 Công Chúa Ngọc,Quận 11,TTTM,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
-2226,022 Tản Đà,Quận 5,Trường Học,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 5517,25 đường số 6,Thủ Đức,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 6272,151 Nguyễn Duy Trinh,Quận 9,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
 5499,31A-33A Gò Dầu,Tân Phú,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.97,Không,Triển khai,desk
@@ -1325,7 +1164,6 @@ GHD1,Q 7,Quận 7,Dân Cư,2,3,3,3,3,2,3,2,2.63,4,4,3,3,3,3,4,3,4,3,3.47,2.97,2.
 3802,36/27 Kinh Dương Vương,Quận 6,Dân Cư,2,3,3,2,3,2,3,2,2.48,4,4,3,3,3,4,4,3,4,3,3.57,2.92,2.92,Không,Triển khai,desk
 3760,176 Đường 44 Trương Đì,Quận 8,Dân Cư,2,3,3,2,3,2,3,2,2.48,4,4,3,3,3,4,4,3,4,3,3.57,2.92,2.92,Không,Triển khai,desk
 3563,137 Trần Hữu Trang,Quận 5,Trường Học,2,3,3,2,3,2,3,2,2.48,4,4,3,3,3,4,4,3,4,3,3.57,2.92,2.92,Không,Triển khai,desk
-4608,79A Huỳnh Tịnh Của,Tân Bình,Dân Cư,2,3,3,2,3,2,3,2,2.48,4,4,3,3,3,4,4,3,4,3,3.57,2.92,2.92,Không,Triển khai,desk
 3834,34/31 & 34/33 Trần Thá,Tân Bình,Dân Cư,2,3,3,2,3,2,3,2,2.48,4,4,3,3,3,4,4,3,4,3,3.57,2.92,2.92,Không,Triển khai,desk
 3645,1/54 Thanh Đa,Bình Thạnh,Dân Cư,2,3,3,2,3,2,3,2,2.48,4,4,3,3,3,4,4,3,4,3,3.57,2.92,2.92,Không,Triển khai,desk
 6468,330 Nguyễn Thượng Hiền,Bình Thạnh,Trường Học,2,3,3,2,3,2,3,2,2.48,4,4,3,3,3,4,4,3,4,3,3.57,2.92,2.92,Không,Triển khai,desk
@@ -1493,7 +1331,6 @@ GHE7,GHHC Rural Hóc Môn,Hóc Môn,Dân Cư,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,
 3419,744 Tỉnh lộ 43,Thủ Đức,Dân Cư,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,3,3,3,3.34,2.73,2.73,Không,Triển khai,desk
 2AH0,4A Nguyễn Văn Dung,Gò Vấp,Dân Cư,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,3,3,3,3.34,2.73,2.73,Không,Triển khai,desk
 3285,1/23B Ấp 3,Bình Chánh,Dân Cư,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,3,3,3,3.34,2.73,2.73,Không,Triển khai,desk
-2ALN,20 Nguyễn Huy Tự,Quận 1,Bệnh Viện,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,3,3,3,3.34,2.73,2.73,Không,Triển khai,desk
 4056,282 Nguyễn Văn Khối,Gò Vấp,TTTM,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,3,3,3,3.34,2.73,2.73,Không,Triển khai,desk
 2A92,149 Trần Thị Trọng,Tân Phú,Dân Cư,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,3,3,3,3.34,2.73,2.73,Không,Triển khai,desk
 5383,149 Đội Cung,Quận 8,Dân Cư,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,3,3,3,3.34,2.73,2.73,Không,Triển khai,desk
@@ -1644,9 +1481,10 @@ GHE7,GHHC Rural Hóc Môn,Hóc Môn,Dân Cư,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,
 
     function getScoreSource(row) {
       const src = (row.Final_score_source || '').trim();
-      if (src.includes('toroV')) return 'Final (Desk + Survey + ToroV)';
-      if (src.includes('survey')) return 'Final (Desk + Site Survey)';
-      return 'Desk only (chưa survey)';
+      if (src === 'desk+survey+toroV') return 'Desk + Survey + ToroV';
+      if (src === 'desk+survey') return 'Desk + Survey';
+      if (src === 'desk+toroV') return 'Desk + ToroV';
+      return 'Desk';
     }
 
     // Danh sách mã cửa hàng có máy ToroV (từ 3.1 ToroV)
@@ -1727,9 +1565,7 @@ GHE7,GHHC Rural Hóc Môn,Hóc Môn,Dân Cư,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,
         }
         if (fNguồn) {
           const fsrc = (r.Final_score_source || '').trim();
-          if (fNguồn === 'Desk' && fsrc !== 'desk') return false;
-          if (fNguồn === 'Final' && !fsrc.includes('survey')) return false;
-          if (fNguồn === 'Final+ToroV' && !(fsrc.includes('survey') && fsrc.includes('toroV'))) return false;
+          if ((fsrc || 'desk') !== fNguồn) return false;
         }
         if (fGợi) {
           const sug = getSuggestion(r).text;
@@ -1797,7 +1633,7 @@ GHE7,GHHC Rural Hóc Môn,Hóc Môn,Dân Cư,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,
           <td>${parseFloat(r.WS2).toFixed(2)}</td>
           <td class="${sc}">${total.toFixed(2)}</td>
           <td>${hasToro ? '<span class="badge badge-trien-khai">Có</span>' : '<span class="badge badge-desk">Chưa</span>'}</td>
-          <td><span class="badge ${SURVEY_STORES.includes(r.Mã) ? 'badge-final' : 'badge-desk'}">${(r.Final_score_source || '').includes('toroV') ? 'Final+ToroV' : SURVEY_STORES.includes(r.Mã) ? 'Final' : 'Desk'}</span></td>
+          <td><span class="badge ${SURVEY_STORES.includes(r.Mã) ? 'badge-final' : 'badge-desk'}">${getScoreSource(r)}</span></td>
           <td><span class="badge ${sug.cls}">${sug.text}</span></td>
         </tr>`;
       }).join('');
@@ -2061,8 +1897,7 @@ GHE7,GHHC Rural Hóc Môn,Hóc Môn,Dân Cư,2,2,3,2,3,2,3,2,2.33,4,4,3,3,3,3,3,
       document.getElementById('dWSTotal').textContent = parseFloat(row.WS_total).toFixed(2);
       ['dWS1Source','dWS2Source','dWSTotalSource'].forEach(id => {
         const el = document.getElementById(id);
-        const srcLabel = rowSrc.includes('toroV') ? 'Final+ToroV' : isSurvey ? 'Final' : 'Desk only';
-        el.textContent = srcLabel;
+        el.textContent = getScoreSource(row);
         el.className = 'source ' + (isSurvey ? 'final' : 'desk');
       });
 
